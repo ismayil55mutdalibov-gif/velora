@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Domeni qoşandan sonra ünvanı düzəldin
+Sitemap: https://velora.az/sitemap.xml
