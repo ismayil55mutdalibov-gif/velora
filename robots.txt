@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Domeni qoşandan sonra ünvanı düzəldin
-Sitemap: https://velora.az/sitemap.xml
+Sitemap: https://velora-self-eta.vercel.app/sitemap.xml
