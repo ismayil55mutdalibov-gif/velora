@@ -4,21 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- ============================================================
-       GTM HAZIRLIĞI
-       dataLayer artıq burada yaradılır. Saytdakı bütün düymə və forma
-       hadisələri (js/main.js) bu dataLayer-ə yazılır.
-       GTM qoşanda: aşağıdakı GTM <script> blokunu açın (commentdən çıxarın)
-       və GTM-XXXXXXX yerinə öz konteyner ID-nizi yazın.
-       ============================================================ -->
-  <script>window.dataLayer = window.dataLayer || [];</script>
-  <!-- Google Tag Manager
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
-  End Google Tag Manager -->
+  <!-- Google Tag Manager (konteyner GTM-MJ6SN4Q9).
+       Bütün tag-lar (GA4, Google Ads, Meta Pixel) GTM panelindən idarə olunur — koda əlavə etməyin.
+       Sayt hadisələri js/main.js-də dataLayer-ə yazılır (məs. contact_click, generate_lead). -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MJ6SN4Q9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
 
   <!-- ============================================================
        SEO — əsas meta teqlər
@@ -51,6 +46,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* "Bizimlə əlaqə" düyməsi */
+    .btn-contact { background: #1f9d55; border-color: #1f9d55; color: #fff; }
+    .btn-contact:hover { background: #17804a; border-color: #17804a; }
+  </style>
 
   <!-- Strukturlaşdırılmış məlumat (Google üçün). SEO dərsində genişləndiriləcək. -->
   <script type="application/ld+json">
@@ -72,10 +72,6 @@
   </script>
 </head>
 <body>
-  <!-- Google Tag Manager (noscript) — GTM qoşanda açın
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  End Google Tag Manager (noscript) -->
 
   <a class="skip-link" href="#main">Əsas məzmuna keç</a>
 
@@ -95,7 +91,10 @@
           <li><a href="#niye-velora" data-track="nav_click" data-label="niye_velora">Niyə Velora</a></li>
           <li><a href="#reyler" data-track="nav_click" data-label="reyler">Rəylər</a></li>
           <li><a href="#faq" data-track="nav_click" data-label="faq">FAQ</a></li>
-          <li><a href="#sifaris" class="btn btn-small" data-track="cta_click" data-label="header">Sifariş et</a></li>
+          <li><a href="#sifaris" class="btn btn-small btn-ghost" data-track="cta_click" data-label="header">Sifariş et</a></li>
+          <!-- "Bizimlə əlaqə" — konversiya düyməsi. GTM-də "contact_click" hadisəsi ilə izlənir. -->
+          <li><a href="https://wa.me/994504359705?text=Salam%2C%20Velora%20saytından%20yazıram." id="contact-btn-header" class="btn btn-small btn-contact contact-btn" target="_blank" rel="noopener"
+                 data-track="contact_click" data-label="header">Bizimlə əlaqə</a></li>
         </ul>
       </nav>
     </div>
@@ -111,8 +110,8 @@
           <p class="lead">Velora-da çanta, saat, cüzdan və eynəkləri seçin, sifarişi bir dəqiqədə verin. Biz zəng edib təsdiqləyirik, kuryer qapınıza gətirir.</p>
           <div class="hero-actions">
             <a href="#sifaris" class="btn" data-track="cta_click" data-label="hero_primary">Sifariş et</a>
-            <a href="https://wa.me/994504359705" class="btn btn-ghost" target="_blank" rel="noopener"
-               data-track="whatsapp_click" data-label="hero">WhatsApp-a yaz</a>
+            <a href="https://wa.me/994504359705?text=Salam%2C%20Velora%20saytından%20yazıram." id="contact-btn-hero" class="btn btn-contact contact-btn" target="_blank" rel="noopener"
+               data-track="contact_click" data-label="hero">Bizimlə əlaqə</a>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
