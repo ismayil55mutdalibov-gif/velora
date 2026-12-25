@@ -65,7 +65,7 @@ Məhsul şəkilləri Unsplash-dan götürülüb (pulsuz lisenziya, kommersiya is
 - `robots.txt`, `sitemap.xml`, `404.html`
 - Framework yoxdur → sürətli yüklənmə
 
-**Domen qoşanda** `https://velora.az` ünvanını bu yerlərdə dəyişin:
+**Domen qoşanda** `https://velora-self-eta.vercel.app` ünvanını (hazırda yazılıb) bu yerlərdə dəyişin:
 `index.html` (canonical, og:url, og:image, JSON-LD), `robots.txt`, `sitemap.xml`.
 
 ### Google Tag Manager
@@ -94,3 +94,30 @@ GTM-in **Preview** rejimində (Tag Assistant) eyni hadisələr görünəcək.
 URL-də `?utm_source=instagram&utm_campaign=yanvar` olarsa, bu dəyərlər müraciətlə birlikdə Supabase-də saxlanılır.
 
 Yeni düymə əlavə edəndə izləmək üçün sadəcə `data-track="hadise_adi"` və istəsəniz `data-label="..."` yazın — JavaScript-ə toxunmaq lazım deyil.
+
+---
+
+## Mağaza versiyası (çoxsəhifəli)
+
+| Səhifə | Fayl |
+|---|---|
+| Ana səhifə + bütün məhsullar | `index.html` |
+| Məhsul səhifəsi | `product.html?id=...` |
+| Səbət | `cart.html` |
+| Sifarişi rəsmiləşdirmə | `checkout.html` |
+| Təşəkkür | `thank-you.html` |
+
+Məhsullar `js/products.js`-dədir, mağaza məntiqi `js/store.js`-də. Səbət brauzerdə saxlanılır.
+Sifarişlər Supabase-in `leads` cədvəlinə yazılır (`source_page = /checkout`).
+
+### E-commerce hadisələri (dataLayer → GTM)
+
+| dataLayer event | Nə vaxt | Meta Pixel |
+|---|---|---|
+| `view_item` | Məhsul səhifəsi açılanda | ViewContent |
+| `add_to_cart` | "Səbətə əlavə et" | AddToCart |
+| `view_cart` | Səbət açılanda | — |
+| `begin_checkout` | Sifariş səhifəsi açılanda | InitiateCheckout |
+| `purchase` | Sifariş təsdiqləndikdən sonra, təşəkkür səhifəsində (bir dəfə) | Purchase |
+
+Hər hadisədə `ecommerce.value` (AZN), `ecommerce.currency` və `ecommerce.items` var.

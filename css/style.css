@@ -238,3 +238,115 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ============================================================
+   MAĞAZA (çoxsəhifəli versiya)
+   ============================================================ */
+.btn-contact { background: #1f9d55; border-color: #1f9d55; color: var(--white); }
+.btn-contact:hover { background: #17804a; border-color: #17804a; }
+
+/* Header: səbət ikonu */
+.header-actions { display: flex; align-items: center; gap: 4px; }
+.cart-link { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; text-decoration: none; }
+.cart-link:hover { background: var(--cream-2); }
+.cart-count {
+  position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 999px; background: var(--accent); color: var(--white);
+  font-size: .72rem; font-weight: 700; line-height: 20px; text-align: center;
+}
+.cart-count[hidden] { display: none; }
+.site-header .header-inner { gap: 12px; }
+@media (min-width: 900px) {
+  .site-nav { margin-left: auto; }
+  .header-actions { margin-left: 16px; }
+}
+
+/* Kateqoriya düymələri */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.chip {
+  min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--white); color: var(--ink);
+  font: 500 .92rem var(--font-body);
+}
+.chip:hover { border-color: var(--ink); }
+.chip.is-active { background: var(--ink); border-color: var(--ink); color: var(--white); }
+
+/* Məhsul kartı (bütün kart klikləndikdə məhsul səhifəsi açılır) */
+.product { padding: 0; overflow: hidden; }
+.product-link { display: flex; flex-direction: column; height: 100%; padding: 12px; text-decoration: none; color: inherit; }
+.product-link h3 { margin-bottom: .3em; }
+.product-cat { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .3em; }
+.product-link:hover .product-img img { transform: scale(1.04); }
+@media (min-width: 640px) { .product-link { padding: 18px; } }
+
+/* Səhifə daxili boşluq */
+.section-tight { padding: 36px 0 64px; }
+.crumbs { font-size: .88rem; color: var(--muted); margin-bottom: 20px; }
+.crumbs a { color: var(--muted); }
+.crumbs span { color: var(--ink); }
+
+/* Məhsul səhifəsi */
+.pdp { display: grid; gap: 28px; }
+.pdp-img { background: var(--cream-2); border-radius: var(--radius); overflow: hidden; aspect-ratio: 1 / 1; }
+.pdp-img img { width: 100%; height: 100%; object-fit: cover; }
+.pdp-info h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.pdp-price { font-size: 1.6rem; font-weight: 600; margin-bottom: .6em; }
+.pdp-desc { color: var(--ink-2); }
+.qty-row { display: flex; align-items: center; gap: 14px; margin: 18px 0; }
+.qty-row label { font-weight: 500; }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
+.qty button { width: 44px; height: 44px; border: 0; background: none; font-size: 1.2rem; cursor: pointer; color: var(--ink); }
+.qty input { width: 44px; height: 44px; border: 0; text-align: center; font: 600 1rem var(--font-body); background: none; -moz-appearance: textfield; }
+.qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.qty-sm button { width: 36px; height: 36px; }
+.qty-sm span { min-width: 24px; text-align: center; font-weight: 600; }
+.added-note { min-height: 1.4em; margin: 10px 0 0; color: var(--success); font-weight: 600; }
+.added-note a { color: var(--success); }
+.pdp-features, .pdp-perks { list-style: none; padding: 0; margin: 22px 0 0; }
+.pdp-features li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pdp-perks { margin-bottom: 20px; }
+.pdp-perks li { padding-left: 26px; position: relative; margin-bottom: 6px; color: var(--ink-2); }
+.pdp-perks li::before { content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 700; }
+.pdp-info .btn-contact { margin-top: 4px; }
+@media (min-width: 900px) {
+  .pdp { grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: start; }
+  .pdp-info { position: sticky; top: 92px; }
+}
+
+/* Səbət və sifariş */
+.cart-grid { display: grid; gap: 24px; align-items: start; }
+.cart-lines { list-style: none; margin: 0; padding: 0; background: var(--white); border-radius: var(--radius); }
+.cart-line { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 16px; border-bottom: 1px solid var(--line); }
+.cart-line:last-child { border-bottom: 0; }
+.cart-thumb img { border-radius: 10px; width: 76px; height: 76px; object-fit: cover; }
+.cart-meta { display: grid; gap: 6px; }
+.cart-meta a { text-decoration: none; }
+.cart-meta > span { color: var(--muted); font-size: .92rem; }
+.cart-sum { display: grid; gap: 8px; justify-items: end; }
+.link-btn { background: none; border: 0; padding: 4px 0; color: var(--muted); font: 500 .9rem var(--font-body); text-decoration: underline; cursor: pointer; }
+.link-btn.center { display: block; text-align: center; margin-top: 12px; }
+.summary { background: var(--white); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+.summary h2 { font-size: 1.3rem; }
+.summary p { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.summary-total { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px !important; font-weight: 700; font-size: 1.1rem; }
+.summary .btn { margin-top: 14px; }
+.lead-form h2 { font-size: 1.3rem; }
+.pay { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0 0 18px; }
+.pay legend { font-weight: 500; font-size: .92rem; padding: 0 6px; }
+.pay-option { display: flex; gap: 10px; align-items: center; }
+.small-muted { font-size: .88rem; color: var(--muted); margin-top: 12px; }
+.site-footer .small-muted { color: rgba(246, 241, 234, .65); }
+@media (min-width: 900px) { .cart-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; } }
+
+.empty { text-align: center; padding: 48px 0; }
+.empty p { color: var(--muted); }
+.thanks { text-align: center; background: var(--white); border-radius: var(--radius); padding: 40px 24px; box-shadow: var(--shadow); }
+.thanks-icon { width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; background: var(--success); color: var(--white); font-size: 2rem; line-height: 64px; }
+.thanks-items { list-style: none; padding: 0; color: var(--ink-2); }
+
+/* Footer (yeni) */
+.footer-grid { display: grid; gap: 24px; margin-bottom: 20px; }
+.footer-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.footer-title { font-weight: 600; margin-bottom: 8px; }
+@media (min-width: 640px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+.cart-meta .qty { justify-self: start; }
